@@ -1,0 +1,46 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shared", "src\Shared\Shared.csproj", "{254259BD-E23C-4FFF-BC8A-AB124F6591B2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuthServer.Infrastructure", "src\AuthServer\Infrastructure\AuthServer.Infrastructure\AuthServer.Infrastructure.csproj", "{4FEB2C82-C388-4A97-93BA-76E2DD76849A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuthServer.Persistence", "src\AuthServer\Infrastructure\AuthServer.Persistence\AuthServer.Persistence.csproj", "{437FA5C0-ACC8-42DA-805D-0D6D310E7EEC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuthServer.Domain", "src\AuthServer\Core\AuthServer.Domain\AuthServer.Domain.csproj", "{E1CC74F6-70C1-47E3-A760-8BBAD37F89CC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuthServer.Application", "src\AuthServer\Core\AuthServer.Application\AuthServer.Application.csproj", "{404FBCAA-6FC7-4EB1-A113-BFE54E91B3B2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuthServerApi", "src\AuthServer\Presentation\AuthServerApi\AuthServerApi.csproj", "{6F9D12C2-7F53-46D8-98F7-273CE30E1F9B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{254259BD-E23C-4FFF-BC8A-AB124F6591B2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{254259BD-E23C-4FFF-BC8A-AB124F6591B2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{254259BD-E23C-4FFF-BC8A-AB124F6591B2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{254259BD-E23C-4FFF-BC8A-AB124F6591B2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4FEB2C82-C388-4A97-93BA-76E2DD76849A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4FEB2C82-C388-4A97-93BA-76E2DD76849A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4FEB2C82-C388-4A97-93BA-76E2DD76849A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4FEB2C82-C388-4A97-93BA-76E2DD76849A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{437FA5C0-ACC8-42DA-805D-0D6D310E7EEC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{437FA5C0-ACC8-42DA-805D-0D6D310E7EEC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{437FA5C0-ACC8-42DA-805D-0D6D310E7EEC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{437FA5C0-ACC8-42DA-805D-0D6D310E7EEC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E1CC74F6-70C1-47E3-A760-8BBAD37F89CC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E1CC74F6-70C1-47E3-A760-8BBAD37F89CC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E1CC74F6-70C1-47E3-A760-8BBAD37F89CC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E1CC74F6-70C1-47E3-A760-8BBAD37F89CC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{404FBCAA-6FC7-4EB1-A113-BFE54E91B3B2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{404FBCAA-6FC7-4EB1-A113-BFE54E91B3B2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{404FBCAA-6FC7-4EB1-A113-BFE54E91B3B2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{404FBCAA-6FC7-4EB1-A113-BFE54E91B3B2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6F9D12C2-7F53-46D8-98F7-273CE30E1F9B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6F9D12C2-7F53-46D8-98F7-273CE30E1F9B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6F9D12C2-7F53-46D8-98F7-273CE30E1F9B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6F9D12C2-7F53-46D8-98F7-273CE30E1F9B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

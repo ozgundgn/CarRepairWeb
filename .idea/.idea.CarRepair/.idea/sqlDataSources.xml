@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DdlMappings">
+    <mapping uuid="bcf3da8c-1ea4-45e3-b169-2de21e9d4e02" name="@localhost Mapping">
+      <data-sources db="d5942a23-df67-4de7-97ea-f0670aaa8bb5" />
+      <scope>
+        <node negative="1">
+          <node kind="database" negative="1" />
+          <node kind="database" qname="TestDB">
+            <node kind="schema" negative="1" />
+          </node>
+        </node>
+      </scope>
+    </mapping>
+  </component>
+</project>
