@@ -7,15 +7,9 @@ namespace AuthServer.Persistence;
 
 public static class ServiceRegistration
 {
-    public static void AddPersistenceServices(this IServiceCollection services,IConfiguration configuration)
+    public static void AddPersistenceServices(this IServiceCollection services, IConfiguration configuration)
     {
-        services.AddDbContext<AppDbContext>(options =>
-        {
-            options.UseSqlServer(configuration.GetConnectionString("CarRepairConnection"));
-        });
-        services.AddDbContext<IdentityDbContext>(options =>
-        {
-            options.UseSqlServer(configuration.GetConnectionString("IdentityConnection"));
-        });
+        services.AddDbContext<AppDbContext>(options => { options.UseSqlServer(configuration["CarRepairConnection"]); });
+        services.AddDbContext<IdentityDbContext>(options => { options.UseSqlServer(configuration["IdentityConnection"]); });
     }
 }

@@ -1,6 +1,6 @@
 namespace Shared.Responses;
 
-public class ListDataResponse<T> : BaseResponse
+public class ListDataResponse<T> : Response
 {
     public List<T> Data { get; set; }
 

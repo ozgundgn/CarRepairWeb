@@ -4,7 +4,7 @@ using Serilog;
 using Serilog.Events;
 using Serilog.Filters;
 
-namespace Shared.Logging;
+namespace Shared.Extensions;
 
 public static class SerilogExtensions
 {

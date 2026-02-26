@@ -4,14 +4,15 @@ using Microsoft.EntityFrameworkCore;
 using Shared.Models;
 using Shared.Responses;
 
-namespace AuthServer.Application.Features.Users.GetUser;
+namespace AuthServer.Application.Features.Users;
 
-public record GetUserQuery(string Name):IRequest<DataResponse<GetUserResponse>>;
+public record GetUserQuery(string Username) : IRequest<DataResponse<GetUserResponse>>;
+
 public class GetUserQueryHandler(UserManager<ApplicationUser> userManager) : IRequestHandler<GetUserQuery, DataResponse<GetUserResponse>>
 {
     public async Task<DataResponse<GetUserResponse>> Handle(GetUserQuery request, CancellationToken cancellationToken)
     {
-        var applicationUser=await userManager.Users.FirstOrDefaultAsync(x=>x.FirstName==request.Name, cancellationToken: cancellationToken);
+        var applicationUser = await userManager.Users.FirstOrDefaultAsync(x => x.UserName == request.Username, cancellationToken: cancellationToken);
         if (applicationUser != null)
         {
             return DataResponse<GetUserResponse>.SuccessDataResponse(new GetUserResponse
@@ -22,6 +23,7 @@ public class GetUserQueryHandler(UserManager<ApplicationUser> userManager) : IRe
                 PhoneNumber = applicationUser.PhoneNumber,
             });
         }
+
         return DataResponse<GetUserResponse>.ErrorDataResponse();
     }
 }

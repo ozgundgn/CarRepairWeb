@@ -12,18 +12,28 @@ public static class AddAuthenticationExtensions
     public static IServiceCollection AddAuthenticationExtension(this IServiceCollection services,
         IConfiguration configuration)
     {
-        var tokenOptions = configuration.GetSection("TokenOptions").Get<TokenOptions>();
-        if (tokenOptions == null)
-            return services;
-        
         services.AddAuthentication(options =>
             {
-                options.DefaultScheme = CookieAuthenticationDefaults.AuthenticationScheme;
-                options.DefaultChallengeScheme = CookieAuthenticationDefaults.AuthenticationScheme;
+                options.DefaultScheme = "SmartScheme";
+                // options.DefaultScheme = CookieAuthenticationDefaults.AuthenticationScheme;
+                // options.DefaultChallengeScheme = CookieAuthenticationDefaults.AuthenticationScheme;
             })
-            .AddCookie()
+            .AddCookie(CookieAuthenticationDefaults.AuthenticationScheme, options => { options.LoginPath = "/auth/login"; })
+            .AddPolicyScheme("SmartScheme", "JWT or Cookie", options =>
+            {
+                options.ForwardDefaultSelector = context =>
+                {
+                    string authorization = context.Request.Headers["Authorization"];
+                    if (!string.IsNullOrEmpty(authorization) && authorization.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase))
+                        return JwtBearerDefaults.AuthenticationScheme;
+                    return CookieAuthenticationDefaults.AuthenticationScheme;
+                };
+            })
             .AddJwtBearer(JwtBearerDefaults.AuthenticationScheme, options =>
             {
+                var tokenOptions = configuration.GetSection("TokenOptions").Get<TokenOptions>();
+                if (tokenOptions == null)
+                    return;
                 options.TokenValidationParameters = new TokenValidationParameters
                 {
                     ValidateIssuer = true,
@@ -36,7 +46,7 @@ public static class AddAuthenticationExtensions
                     ClockSkew = TimeSpan.Zero
                 };
             });
-        
+
         services.AddAuthorization();
         return services;
     }

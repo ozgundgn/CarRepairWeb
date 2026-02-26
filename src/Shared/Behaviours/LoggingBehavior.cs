@@ -1,7 +1,7 @@
 using MediatR;
 using Serilog;
 
-namespace Shared.Logging;
+namespace Shared.Behaviours;
 
 public class LoggingBehavior<TRequest, TResponse>(ILogger logger) : IPipelineBehavior<TRequest, TResponse>
     where TRequest : IRequest<TResponse>
