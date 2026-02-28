@@ -7,6 +7,7 @@ namespace AuthServer.Persistence.Context;
 public abstract class DesignTimeDbContextFactory<TContext> : IDesignTimeDbContextFactory<TContext> where TContext : DbContext
 {
     protected abstract TContext CreateNewInstance(DbContextOptions<TContext> options);
+
     public TContext CreateDbContext(string[] args)
     {
         DbContextOptionsBuilder<TContext> builder = new DbContextOptionsBuilder<TContext>();
@@ -14,7 +15,7 @@ public abstract class DesignTimeDbContextFactory<TContext> : IDesignTimeDbContex
             .SetBasePath(Directory.GetCurrentDirectory())
             .AddJsonFile("appsettings.json")
             .Build();
-        builder.UseSqlServer(configuration["CarRepairConnection"]);
+        builder.UseSqlServer(configuration.GetConnectionString("CarRepairConnection"));
         return CreateNewInstance(builder.Options);
     }
 }
@@ -28,7 +29,7 @@ public class IdentityDbContextImplementation : IDesignTimeDbContextFactory<Ident
             .SetBasePath(Directory.GetCurrentDirectory())
             .AddJsonFile("appsettings.json")
             .Build();
-        builder.UseSqlServer(configuration["IdentityConnection"]);
+        builder.UseSqlServer(configuration.GetConnectionString("IdentityConnection"));
         return new IdentityDbContext(builder.Options);
     }
 }

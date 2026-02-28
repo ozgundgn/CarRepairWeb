@@ -1,19 +1,13 @@
 namespace Shared.Responses;
 
-public abstract class Response
+public class Response(string message, bool success)
 {
-    public bool Success { get; set; }
-    public string Message { get; set; }
-}
-
-public class SuccessResponse(string message = "") : Response
-{
-    public new bool Success => true;
-    private string Message { get; set; } = message;
-}
-
-public class ErrorResponse(string message = "") : Response
-{
+    public bool Success { get; set; } = success;
     public string Message { get; set; } = message;
-    public bool Success => false;
+}
+
+public class BaseResponse(string message, bool success) : Response(message, success)
+{
+    public static BaseResponse SuccessResponse(string message="") => new BaseResponse(message, true);
+    public static BaseResponse ErrorResponse(string message="") => new BaseResponse(message, false);
 }

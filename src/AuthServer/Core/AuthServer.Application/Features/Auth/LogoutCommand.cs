@@ -11,6 +11,6 @@ public class LogoutCommandHandler(SignInManager<ApplicationUser> signInManager) 
     public async Task<Response> Handle(LogoutCommand request, CancellationToken cancellationToken)
     {
         await signInManager.SignOutAsync();
-        return new SuccessResponse();
+        return  BaseResponse.SuccessResponse();
     }
 }

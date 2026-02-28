@@ -13,11 +13,11 @@ public class LoginCommandHandler(SignInManager<ApplicationUser> signInManager, U
     {
         var user = await userManager.FindByNameAsync(request.Username);
         if (user == null)
-            return new ErrorResponse("User not found!");
+            return BaseResponse.ErrorResponse("User not found!");
         var passwordCheck = await userManager.CheckPasswordAsync(user, request.Password);
         if (!passwordCheck)
-            return new ErrorResponse("Invalid password!");
+            return  BaseResponse.ErrorResponse("Invalid password!");
         await signInManager.SignInAsync(user, false);
-        return new SuccessResponse();
+        return BaseResponse.SuccessResponse("Login successful!");
     }
 }

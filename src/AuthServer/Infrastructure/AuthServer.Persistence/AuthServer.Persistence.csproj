@@ -1,5 +1,4 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-
     <PropertyGroup>
         <TargetFramework>net8.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
@@ -17,9 +16,7 @@
         </PackageReference>
     </ItemGroup>
     <ItemGroup>
-        <ProjectReference Include="..\..\..\Shared\Shared.csproj" />
         <ProjectReference Include="..\..\Core\AuthServer.Application\AuthServer.Application.csproj" />
-        <ProjectReference Include="..\..\Core\AuthServer.Domain\AuthServer.Domain.csproj" />
     </ItemGroup>
     <ItemGroup>
       <Folder Include="Repositories\" />

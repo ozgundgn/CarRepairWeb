@@ -1,3 +1,6 @@
+using System.Reflection;
+using AuthServer.Application.Interfaces.Services;
+using AuthServer.Application.Services;
 using Microsoft.Extensions.DependencyInjection;
 using Shared.Extensions;
 
@@ -7,7 +10,8 @@ public static class ServiceRegistration
 {
     public static IServiceCollection AddApplicationLayer(this IServiceCollection services)
     {
-        services.AddMediator(typeof(ServiceRegistration).Assembly);
+        services.AddMediator(Assembly.GetExecutingAssembly());    
+        services.AddScoped<ITokenService, TokenService>();
         return services;
     }
 }

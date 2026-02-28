@@ -6,16 +6,16 @@ using Shared.Responses;
 
 namespace AuthServer.Application.Features.Users;
 
-public record GetUserQuery(string Username) : IRequest<DataResponse<GetUserResponse>>;
+public record GetUserQuery(string Username) : IRequest<DataResponse<GetUserResponse?>>;
 
-public class GetUserQueryHandler(UserManager<ApplicationUser> userManager) : IRequestHandler<GetUserQuery, DataResponse<GetUserResponse>>
+public class GetUserQueryHandler(UserManager<ApplicationUser> userManager) : IRequestHandler<GetUserQuery, DataResponse<GetUserResponse?>>
 {
-    public async Task<DataResponse<GetUserResponse>> Handle(GetUserQuery request, CancellationToken cancellationToken)
+    public async Task<DataResponse<GetUserResponse?>> Handle(GetUserQuery request, CancellationToken cancellationToken)
     {
         var applicationUser = await userManager.Users.FirstOrDefaultAsync(x => x.UserName == request.Username, cancellationToken: cancellationToken);
         if (applicationUser != null)
         {
-            return DataResponse<GetUserResponse>.SuccessDataResponse(new GetUserResponse
+            return DataResponse<GetUserResponse?>.SuccessDataResponse(new GetUserResponse
             {
                 Id = applicationUser.Id,
                 Name = applicationUser.FirstName,
@@ -24,7 +24,7 @@ public class GetUserQueryHandler(UserManager<ApplicationUser> userManager) : IRe
             });
         }
 
-        return DataResponse<GetUserResponse>.ErrorDataResponse();
+        return DataResponse<GetUserResponse>.ErrorDataResponse("User not found!");
     }
 }
 

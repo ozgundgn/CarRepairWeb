@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
         <OutputType>Exe</OutputType>
@@ -10,5 +10,10 @@
 
     <ItemGroup>
       <ProjectReference Include="..\..\Shared\Shared.csproj" />
+    </ItemGroup>
+    <ItemGroup>
+        <Content Include="..\..\appsettings.shared.json"
+                 Link="appsettings.shared.json"
+                 CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
 </Project>

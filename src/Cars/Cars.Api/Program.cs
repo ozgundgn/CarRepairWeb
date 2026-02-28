@@ -10,13 +10,6 @@ using Shared.Logging;
 try
 {
     var builder = WebApplication.CreateBuilder(args);
-    builder.Configuration
-        .AddJsonFile("appsettings.shared.json", optional: false, reloadOnChange: true)
-        .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
-        .AddJsonFile($"appsettings.{builder.Environment.EnvironmentName}.json",
-            optional: true
-        );
-
 
     builder.Services.AddAuthenticationExtension(builder.Configuration);
     builder.Services.AddSerilogExtensions(builder.Configuration);

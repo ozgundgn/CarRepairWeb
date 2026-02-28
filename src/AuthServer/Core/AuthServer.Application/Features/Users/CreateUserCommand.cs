@@ -13,8 +13,6 @@ public class CreateUserCommandHandler(UserManager<ApplicationUser> userManager) 
     {
         var user = new ApplicationUser { UserName = request.Username, FirstName = request.FirstName, LastName = request.LastName, Email = request.Email };
         var result = await userManager.CreateAsync(user, request.Password);
-        if (!result.Succeeded)
-            return new ErrorResponse(string.Join(',', result.Errors.Select(e => e.Description)));
-        return new SuccessResponse();
+        return !result.Succeeded ? BaseResponse.ErrorResponse(string.Join(',', result.Errors.Select(e => e.Description))) : BaseResponse.SuccessResponse();
     }
 }
